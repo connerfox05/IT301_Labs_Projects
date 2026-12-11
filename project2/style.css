@@ -1,7 +1,6 @@
 
 /* General Page Styling */
 
-
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -273,6 +272,10 @@ footer {
     font-size: 13px;
 }
 
+/* login form */
+.login-form {
+    padding: 24px;
+}
 
 /* Smaller Screens */
 

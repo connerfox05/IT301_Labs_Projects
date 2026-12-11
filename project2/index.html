@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -24,7 +23,8 @@
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
                 <a href="#inventory">Equipment</a>
-                <a href="#add-inventory">Add Inventory</a>
+                <a id="add-inv-nav" href="#add-inventory" hidden>Add Inventory</a>
+                <a href="login.html">Login</a>
             </nav>
 
         </div>
@@ -47,8 +47,74 @@
 
             <p>
                 <!-- Store info -->
-                Outdoor Supply Co. was founded in 2018 and its purpose is to make it easier for people to find trustworthy equipment that they may need when hiking. The idea of opening an outdoor equipment store came from a love of hiking and spending time outdoors. This store is designed to help customers find exactly what they need for any hiking adventure. Outdoor Supply Co. offers a variety of essential hiking equipment, including shoes, base layers, mid layers, outer layers, pants, and trekking poles. All of our employees are experienced in a variety of outdoor activities and are there to personally help customers find the right equipment and get properly fitted for their next adventure. 
+                Outdoor Supply Co. was founded in 2018 and its purpose is to make it easier for people to find
+                trustworthy equipment that they may need when hiking. The idea of opening an outdoor equipment store
+                came from a love of hiking and spending time outdoors. This store is designed to help customers find
+                exactly what they need for any hiking adventure. Outdoor Supply Co. offers a variety of essential hiking
+                equipment, including shoes, base layers, mid layers, outer layers, pants, and trekking poles. All of our
+                employees are experienced in a variety of outdoor activities and are there to personally help customers
+                find the right equipment and get properly fitted for their next adventure.
             </p>
+        </section>
+
+        <!-- Add Inventory Section -->
+        <section id="add-inventory" class="inventory-section" hidden>
+
+            <div class="inventory-content">
+
+                <h2>Add New Items to Inventory</h2>
+
+                <p>
+                    Enter new product information to add a new item.
+                </p>
+
+                <form id="inventory-form">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" name="productName" placeholder="Enter product name"
+                                required>
+                        </div>
+
+                        <div>
+                            <label for="category">Category</label>
+
+                            <select id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="shoes">Hiking Shoes</option>
+                                <option value="shells">Outer Shells</option>
+                                <option value="base">Base Layers</option>
+                                <option value="mid">Mid Layers</option>
+                                <option value="poles">Trekking Poles</option>
+                                <option value="pants">Hiking Pants</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="brand">Brand</label>
+                            <input type="text" id="brand" name="brand" placeholder="Enter brand name" required>
+                        </div>
+
+                        <div>
+                            <label for="price">Price</label>
+                            <input type="number" id="price" name="price" min="0" step="0.01" placeholder="0.00"
+                                required>
+                        </div>
+
+                        <div>
+                            <label for="quantity">Updated quantity in Stock</label>
+                            <input type="text" id="quantity" name="quantity" placeholder="0" inputmode="numeric"
+                                pattern="[0-9]+" required>
+                        </div>
+                    </div>
+
+                    <button type="submit">Publish Inventory Item</button>
+
+                </form>
+
+            </div>
         </section>
 
         <!-- Catalog -->
@@ -59,108 +125,64 @@
                 Browse our catalog of hiking equipment.
             </p>
 
+            <label for="inventory-search">Product name or brand</label>
+            <input type="search" id="inventory-search" placeholder="Enter the exact name or brand">
+
+            <label for="inventory-filter">Category</label>
+            <select id="inventory-filter">
+                <option value="">All categories</option>
+                <option value="shoes">Hiking Shoes</option>
+                <option value="shells">Outer Shells</option>
+                <option value="base">Base Layers</option>
+                <option value="mid">Mid Layers</option>
+                <option value="poles">Trekking Poles</option>
+                <option value="pants">Hiking Pants</option>
+            </select>
+
+            <button type="button" id="inventory-filter-button">Search and Filter</button>
+            <p id="inventory-results"></p>
             <div class="catalog">
 
                 <!-- Hiking Shoes -->
-                <div class="category">
+                <div class="category" id="shoes">
                     <img src="images/shoes.avif" alt="Hiking shoes">
 
                     <h3>Hiking Shoes</h3>
-
-                    <div class="item">
-                        <a href="https://www.salomon.com/en-us/c/new/inspiration/new-arrivals?cmpid=ps%7Csearch%7Cgoogle%7Cps_sb_Google_sea_conv_b_CategoryShoes_lw_perf_ong_per_brm_us_en_slm&utm_source=google&utm_medium=paid&utm_adgroup=98124853606&utm_term=salomon%20hiking%20shoes&utm_content=817899003288&matchtype=b&device=c&utm_campaign=ps_sb_Google_sea_conv_b_CategoryShoes_lw_perf_ong_per_brm_us_en_slm&gclsrc=aw.ds&gad_source=1&gad_campaignid=9651673656&gbraid=0AAAAADMpyOh0lV4jlDPlCKMzb7O692OcN&gclid=Cj0KCQiA_P_XBhDvARIsALHjSUVJdnaZht_QlOd11PGSQP4oADyS_3Nf76TJBc_CLes7n7F50xHGwjMaArQJEALw_wcB" target="_blank">
-                            Trail Hiking Shoes</a>
-
-                        <div class="item-info">
-                            <span>Soloman</span>
-                            <strong>$220.00</strong>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Outer Shells -->
-                <div class="category">
+                <div class="category" id="shells">
                     <img src="images/outer.webp" alt="Hiking outer shell">
 
                     <h3>Outer Shells</h3>
-
-                    <div class="item">
-                        <a href="https://www.outdoorresearch.com/products/mens-headwall-gore-tex-3l-jacket-322092?srsltid=AYCX9vKW714U9EoXMjA2SibgagpYuue5m0rGsDhs3MZ2JpLVzsOM-kez" target="_blank">
-                            Gore-Tex Outer Shell</a>
-
-                        <div class="item-info">
-                            <span>Outdoor Research</span>
-                            <strong>$500.00</strong>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Base Layers -->
-                <div class="category">
+                <div class="category" id="base">
                     <img src="images/base.webp" alt="Hiking base layer">
 
                     <h3>Base Layers</h3>
-
-                    <div class="item">
-                        <a href="https://www.mountainwarehouse.com/us/p/055514/mw/merino-mens-thermal-top-pant-set/Black/?utm_source=google_shopping&utm_medium=cpc&utm_campaign=ePMax+-+High+Score+P1+-+Shopping+US&utm_term=&utm_content=|pcrid||pkw||pmt||pdv|c|slid||product|055514005004|&gad_source=1&gad_campaignid=20492889274&gbraid=0AAAAADoKbU9fEDMGk-1jJxfon8UOlyiIN&gclid=Cj0KCQiA_P_XBhDvARIsALHjSUVOoLuCAclt9lozQHBA0F3dCx10sQCTN7NSwlT2MqiwF08nZ21__WAaAszoEALw_wcB" target="_blank">
-                            Thermal Base Layer</a>
-
-                        <div class="item-info">
-                            <span>Mountain Warehouse</span>
-                            <strong>$70.00</strong>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Mid Layers -->
-                <div class="category">
+                <div class="category" id="mid">
                     <img src="images/down.webp" alt="Down jacket">
 
                     <h3>Mid Layers</h3>
-
-                    <div class="item">
-                        <a href="https://blackdiamondequipment.com/products/mens-deploy-down-1-0-hoody?variant=51938871509309&_pos=3&_sid=05ce9410e&_ss=r" target="_blank">
-                            Lightweight Down Jacket</a>
-
-                        <div class="item-info">
-                            <span>Black Diamond</span>
-                            <strong>$360.00</strong>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Trekking Poles -->
-                <div class="category">
+                <div class="category" id="poles">
                     <img src="images/poles.jpg" alt="Trekking poles">
 
                     <h3>Trekking Poles</h3>
-
-                    <div class="item">
-                        <a href="https://blackdiamondequipment.com/products/distance-carbon-flz-poles" target="_blank">
-                            Lightweight FLZ Trekking Poles</a>
-
-                        <div class="item-info">
-                            <span>Black Diamond</span>
-                            <strong>$190.00</strong>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Hiking Pants -->
-                <div class="category">
+                <div class="category" id="pants">
                     <img src="images/pants.jpg" alt="Hiking pants">
 
                     <h3>Hiking Pants</h3>
-
-                    <div class="item">
-                        <a href="https://arcteryx.com/us/en/shop/mens/norvan-softshell-pant-0732" target="_blank">
-                            Lightweight Pants</a>
-
-                        <div class="item-info">
-                            <span>Arc'teryx</span>
-                            <strong>$240.00</strong>
-                        </div>
-                    </div>
                 </div>
 
             </div>
@@ -168,101 +190,198 @@
 
     </main>
 
-    <!-- Add Inventory Section -->
-    <section id="add-inventory" class="inventory-section">
-
-        <div class="inventory-content">
-
-            <h2>Add New Items to Inventory</h2>
-
-            <p>
-                Enter new product information and your employee number to add a new item.
-            </p>
-
-            <form>
-
-                <div class="form-grid">
-
-                    <div>
-                        <label for="productName">Product Name</label>
-                        <input type="text" id="productName"
-                               name="productName"
-                               placeholder="Enter product name"
-                               required>
-                    </div>
-
-                    <div>
-                        <label for="category">Category</label>
-
-                        <select id="category" name="category" required>
-                            <option value="">Select a category</option>
-                            <option value="shoes">Hiking Shoes</option>
-                            <option value="shells">Outer Shells</option>
-                            <option value="base">Base Layers</option>
-                            <option value="mid">Mid Layers</option>
-                            <option value="poles">Trekking Poles</option>
-                            <option value="pants">Hiking Pants</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="brand">Brand</label>
-                        <input type="text" id="brand"
-                               name="brand"
-                               placeholder="Enter brand name"
-                               required>
-                    </div>
-
-                    <div>
-                        <label for="price">Price</label>
-                        <input type="number" id="price"
-                               name="price"
-                               min="0"
-                               step="0.01"
-                               placeholder="0.00"
-                               required>
-                    </div>
-
-                    <div>
-                        <label for="quantity">Updated quantity in Stock</label>
-                        <input type="text" id="quantity"
-                               name="quantity"
-                               placeholder="0"
-                               inputmode="numeric"
-                               pattern="[0-9]+"
-                               required>
-                    </div>
-
-                    <div>
-                        <label for="productLink">External Product Link</label>
-                        <input type="url" id="productLink"
-                               name="productLink"
-                               placeholder="www.example.com"
-                               required>
-                    </div>
-
-                    <div>
-                        <label for="employeeNumber">Employee Number</label>
-                        <input type="password" id="employeeNumber"
-                               name="employeeNumber"
-                               placeholder="Enter employee number"
-                               required>
-                    </div>
-
-                </div>
-
-                <button type="button">Publish Inventory Item</button>
-
-            </form>
-
-        </div>
-    </section>
-
     <!-- Footer -->
     <footer>
         <p>Outdoor Supply Co.</p>
         <p>Outdoor Equipment</p>
     </footer>
 
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { getFirestore, collection, getDocs, addDoc, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCNztziyS53uX2mXtpGNSD7dRS4-FjYIoo",
+            authDomain: "outdoor-supply-co.firebaseapp.com",
+            projectId: "outdoor-supply-co",
+            storageBucket: "outdoor-supply-co.firebasestorage.app",
+            messagingSenderId: "179477305132",
+            appId: "1:179477305132:web:36a004b235a5d833343e89"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const inventoryForm = document.getElementById("inventory-form");
+        inventoryForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            // reads the input from the form
+            const item = {
+                name: document.getElementById("productName").value,
+                category: document.getElementById("category").value,
+                brand: document.getElementById("brand").value,
+                price: Number(document.getElementById("price").value),
+                quantity: Number(document.getElementById("quantity").value),
+            };
+
+            // saves the new item and reloads the page
+            try {
+                await addDoc(collection(db, "inventory"), item);
+                window.location.href = "index.html";
+            } catch (error) {
+                alert("Cant Save");
+            }
+        });
+
+        // see who is signed in
+        onAuthStateChanged(auth, async function (user) {
+            if (user === null) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            const addInventory = document.getElementById("add-inventory");
+            const addInvNav = document.getElementById("add-inv-nav")
+            // Hiding add inventory section and section on nav bar
+            if (user.uid === "EijSPnAm1RSM0CPv3M5LiPktREK2") {
+                addInventory.hidden = false;
+                addInvNav.hidden = false;
+            } else {
+                addInventory.hidden = true;
+                addInvNav.hidden = true;
+
+            }
+            // list of categories for filter
+            const products = [];
+            const categoryIds = ["shoes", "shells", "base", "mid", "poles", "pants"];
+            // gets items from inventory in firebase
+            const invItems = await getDocs(collection(db, "inventory"));
+            invItems.forEach(function (doc) {
+                const item = doc.data();
+                const category = document.getElementById(item.category);
+
+                // box that holds the item
+                const itemInfo = document.createElement("div");
+                // gets the existing css on "item" and puts it on itemInfo
+                itemInfo.className = "item";
+
+                // names the item 
+                const itemName = document.createElement("p");
+                itemName.textContent = item.name;
+
+                // makes row to hold brand and price
+                const details = document.createElement("div");
+                // gets the existing css on "item-info" and puts it on details
+                details.className = "item-info";
+
+                // makes brand proper format on card
+                const brand = document.createElement("span");
+                brand.textContent = item.brand;
+
+                // makes price proper format
+                const price = document.createElement("strong");
+                price.textContent = "$" + item.price;
+
+                // adds price and brand into details
+                details.appendChild(brand);
+                details.appendChild(price);
+
+                // adds all the info and adds it to category
+                itemInfo.appendChild(itemName);
+                itemInfo.appendChild(details);
+
+                // keeping track of stock
+                const itemStock = document.createElement("p");
+                if (item.quantity === 0) {
+                    itemStock.textContent = "Out of stock";
+                } else {
+                    itemStock.textContent = "In stock: " + item.quantity;
+                }
+                itemInfo.appendChild(itemStock);
+
+                // if admin, then quantity updater is displayed
+                if (user.uid === "EijSPnAm1RSM0CPv3M5LiPktREK2") {
+                    const quantityInput = document.createElement("input");
+                    const updateButton = document.createElement("button");
+                    updateButton.textContent = "Update Quantity";
+
+                    updateButton.addEventListener("click", async function () {
+                        const enteredQuantity = quantityInput.value.trim();
+                        const quantity = Number(enteredQuantity);
+
+                        if (enteredQuantity === "" || (quantity < 0)) {
+                            alert("Enter a whole number or zero");
+                            return;
+                        }
+
+                        // saves the new total quantity
+                        try {
+                            await updateDoc(doc.ref, { quantity: quantity });
+                            window.location.href = "index.html";
+                        } catch (error) {
+                            alert("Enter a whole number");
+                        }
+                    });
+
+                    itemInfo.appendChild(quantityInput);
+                    itemInfo.appendChild(updateButton);
+                }
+
+
+                // adds box for admin to put quantity
+                category.appendChild(itemInfo);
+                // the update button
+                products.push({ item: item, box: itemInfo });
+
+            })
+
+            const filterButton = document.getElementById("inventory-filter-button");
+
+            // filter and search
+            filterButton.addEventListener("click", function () {
+                const search = document.getElementById("inventory-search").value.trim();
+                const selectedCategory = document.getElementById("inventory-filter").value;
+                const results = document.getElementById("inventory-results");
+
+                // looks for items that match the filter and search
+                const filteredProducts = products.filter(function (product) {
+                    const item = product.item;
+                    const matchesSearch = search === "" || item.name === search || item.brand === search;
+                    const matchesCategory = selectedCategory === "" || item.category === selectedCategory;
+
+                    return matchesSearch && matchesCategory;
+                });
+
+                // hide all products and categories
+                products.forEach(function (product) {
+                    product.box.hidden = true;
+                });
+
+                categoryIds.forEach(function (id) {
+                    document.getElementById(id).hidden = true;
+                });
+
+                // shows matching products and category
+                filteredProducts.forEach(function (product) {
+                    product.box.hidden = false;
+                    document.getElementById(product.item.category).hidden = false;
+                });
+
+                if (filteredProducts.length === 0) {
+                    results.textContent = "No results";
+                } else {
+                    results.textContent = "";
+                }
+            });
+        });
+
+    </script>
+
 </body>
+
 </html>

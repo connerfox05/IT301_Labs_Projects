@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <header>
+        <div class="header-content">
+
+            <div>
+                <h1>Outdoor Supply Co.</h1>
+                <p>A Family Owned Company</p>
+            </div>
+        </div>
+    </header>
+    <form class="login-form">
+        <label for="email">Email: </label>
+        <input type="email" id="email">
+
+        <br><br>
+
+        <label for="password">Password: </label>
+        <input type="password" id="password">
+
+        <br><br>
+
+        <button type="button" id="log">Sign In</button>
+
+        <button type="button" id="guestlogin">Continue as guest</button>
+    </form>
+    <p id="message"></p>
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCNztziyS53uX2mXtpGNSD7dRS4-FjYIoo",
+            authDomain: "outdoor-supply-co.firebaseapp.com",
+            projectId: "outdoor-supply-co",
+            storageBucket: "outdoor-supply-co.firebasestorage.app",
+            messagingSenderId: "179477305132",
+            appId: "1:179477305132:web:36a004b235a5d833343e89"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // sign in button
+        const signin = document.getElementById("log");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        // admin signin
+        signin.addEventListener("click", async function () {
+            try {
+                await signInWithEmailAndPassword(auth, email.value.trim(), password.value);
+                window.location.href = "index.html";
+            } catch (error) {
+                alert("Incorrect email or password.")
+            }
+        });
+
+        const guestButton = document.getElementById("guestlogin");
+        // guest signin
+        guestButton.addEventListener("click", async function () {
+            try {
+                await signInWithEmailAndPassword(auth, "guest@osc.com", "guest123");
+                window.location.href = "index.html";
+            } catch (error) {
+                alert("Could not sign-in as guest.");
+            }
+        });
+
+
+    </script>
+
+
+
+</body>
+
+</html>
