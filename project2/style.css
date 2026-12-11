@@ -256,6 +256,11 @@ button {
     cursor: pointer;
 }
 
+/* gap between delete and update button */
+.delete-button {
+    margin-left: 10px;
+}
+
 button:hover {
     background-color: #444444;
 }

@@ -200,7 +200,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-        import { getFirestore, collection, getDocs, addDoc, updateDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 
         const firebaseConfig = {
@@ -330,6 +330,23 @@
 
                     itemInfo.appendChild(quantityInput);
                     itemInfo.appendChild(updateButton);
+
+                    // delete button added in
+                    const deleteButton = document.createElement("button");
+                    deleteButton.className = "delete-button";
+                    deleteButton.textContent = "Delete";
+
+                    deleteButton.addEventListener("click", async function () {
+
+                        try {
+                            await deleteDoc(doc.ref);
+                            window.location.href = "index.html";
+                        } catch (error) {
+                            alert("Can't delete item.");
+                        }
+                    });
+
+                    itemInfo.appendChild(deleteButton);
                 }
 
 
